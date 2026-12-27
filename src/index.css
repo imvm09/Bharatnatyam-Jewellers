@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #faf9f6;
+    color: #1c1917;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Subtle gold shimmer hover effect */
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #c5a059 0%, #d4af37 50%, #b89143 100%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-gold-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+
+.btn-gold-shimmer:hover::after {
+  left: 150%;
+}
+
+.btn-gold-shimmer:hover {
+  box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
+}
+
+/* Heritage divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c5a059, transparent);
+}
